@@ -1,0 +1,5 @@
+import { NextResponse } from 'next/server'
+import { createAdminClient } from '@/lib/supabase/admin'
+import { requireAdmin } from '@/lib/admin'
+import { slugify } from '@/lib/utils'
+export async function POST(req:Request){try{await requireAdmin(); const body=await req.json(); const admin=createAdminClient(); const row={name:String(body.name),sku:String(body.sku),slug:`${slugify(String(body.name))}-${String(body.sku).toLowerCase().replace(/[^a-z0-9]+/g,'-')}`,category:String(body.category||'Otros'),description:body.description||null,price:Number(body.price),currency:String(body.currency||'USD'),stock:Number(body.stock||0),sizes:Array.isArray(body.sizes)?body.sizes:[],colors:Array.isArray(body.colors)?body.colors:[],image_url:body.image_url||null,active:true}; const {data,error}=await admin.from('products').insert(row).select().single(); if(error)throw error; return NextResponse.json(data)}catch(e:any){return NextResponse.json({error:e.message||'No autorizado'},{status:e.message==='FORBIDDEN'||e.message==='UNAUTHORIZED'?403:400})}}

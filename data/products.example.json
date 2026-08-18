@@ -1,0 +1,4 @@
+[
+  {"sku":"TS-001","name":"Camiseta Essential","category":"Camisetas","description":"Camiseta de algodón de corte relajado.","price":29.90,"currency":"USD","stock":25,"sizes":["S","M","L","XL"],"colors":["Negro","Blanco"],"image_url":null},
+  {"sku":"PT-001","name":"Pantalón Studio","category":"Pantalones","description":"Pantalón recto de tejido ligero.","price":59.90,"currency":"USD","stock":12,"sizes":["S","M","L"],"colors":["Negro","Arena"],"image_url":null}
+]
